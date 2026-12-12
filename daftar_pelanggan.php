@@ -2,10 +2,7 @@
 require_once 'koneksi.php';
 // require_once 'auth.php'; 
 
-// Nur fahmi hidayat 250102055
-// Proses Hapus Data
 
-// Ambil seluruh data dari tabel anggota
 $query = "SELECT * FROM pelanggan";
 $hasil = mysqli_query($koneksi, $query);
 ?>
@@ -16,7 +13,7 @@ $hasil = mysqli_query($koneksi, $query);
 <head>
     <meta charset="UTF-8">
     <title>Data Anggota</title>
-    <link rel="stylesheet" href="form.css?v=4">
+    <link rel="stylesheet" href="hiasan/banyak.css">
 </head>
 
 <body>
