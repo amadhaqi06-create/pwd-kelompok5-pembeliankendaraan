@@ -6,11 +6,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 // 1 Ambil data dari form
-$no     = isset($_POST['no']) ? trim($_POST['no']) : '';
-$hp     = isset($_POST['hp']) ? trim($_POST['hp']) : '';
+$nik     = isset($_POST['nik']) ? trim($_POST['nik']) : '';
 $nama   = isset($_POST['nama']) ? trim($_POST['nama']) : '';
 $email  = isset($_POST['email']) ? trim($_POST['email']) : ''; 
-$ja     = isset($_POST['ja']) ? trim($_POST['ja']) : '';
+$hp     = isset($_POST['hp']) ? trim($_POST['hp']) : '';
+$pekerjaan     = isset($_POST['pekerjaan']) ? trim($_POST['pekerjaan']) : '';
 $klm    = isset($_POST['klm']) ? trim($_POST['klm']) : '';
 $alamat = isset($_POST['alamat']) ? trim($_POST['alamat']) : '';
 $daftar = array("Mahasiswa", "Dosen", "Tenaga Kependidikan");
@@ -19,12 +19,12 @@ $daftar = array("Mahasiswa", "Dosen", "Tenaga Kependidikan");
 $errors = array(); 
 
 // Nomor anggota
-if (empty($no)) {
-    $errors[] = "Nomor anggota tidak boleh kosong."; 
-} elseif (!ctype_digit($no)) {
-    $errors[] = "Nomor anggota harus angka.";
-} elseif (strlen($no) > 15) {
-    $errors[] = "Nomor anggota maksimal 15 digit.";
+if (empty($nik)) {
+    $errors[] = "NIK tidak boleh kosong."; 
+} elseif (!ctype_digit($nik)) {
+    $errors[] = "NIK harus angka.";
+} elseif (strlen($nik) > 16) {
+    $errors[] = "NIK maksimal 16 digit.";
 }
 
 // Validasi Nama
@@ -52,11 +52,11 @@ if (empty($hp)) {
     $errors[] = "Nomor HP harus terdiri dari 10 sampai 13 digit.";
 }
 
-// Validasi Jenis Anggota
-if (empty($ja)) {
-    $errors[] = "Jenis anggota wajib dipilih.";
-} elseif (!in_array($ja, $daftar, true)) {
-    $errors[] = "Jenis anggota tidak valid.";
+// Validasi Jenis Perkerjaan
+if (empty($pekerjaan)) {
+    $errors[] = "Pekerjaan wajib dipilih.";
+} elseif (!in_array($pekerjaan, $daftar, true)) {
+    $errors[] = "Pekerjaan tidak valid.";
 }
 
 // Validasi Alamat
@@ -77,7 +77,7 @@ if (empty($errors)) {
 
     if ($stmt) {
         mysqli_stmt_bind_param(
-            $stmt, "ssssss", $no, $nama, $email, $hp, $ja, $alamat
+            $stmt, "ssssss", $nik, $nama, $email, $hp, $pekerjaan, $alamat
         );
 
         if (mysqli_stmt_execute($stmt)) {
@@ -144,11 +144,11 @@ if (empty($errors)) {
     </header>
 
     <p><strong>Data yang dikirim:</strong></p>
-    <label>No Anggota: <b><?= htmlspecialchars($no) ?></b></label><br>
+    <label>Nik: <b><?= htmlspecialchars($nik) ?></b></label><br>
     <label>Nama: <b><?= htmlspecialchars($nama) ?></b></label><br>
     <label>Email: <b><?= htmlspecialchars($email) ?></b></label><br>
     <label>No Hp: <b><?= htmlspecialchars($hp) ?></b></label><br>
-    <label>Jenis Anggota : <b><?= htmlspecialchars($ja) ?></b></label><br>
+    <label>Pekerjaan : <b><?= htmlspecialchars($pekerjaan) ?></b></label><br>
     <label>Alamat: <b><?= htmlspecialchars($alamat) ?></b></label><br>
 
     <br>

@@ -24,6 +24,7 @@ CREATE TABLE kendaraan (
 CREATE TABLE pelanggan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nik VARCHAR(20),
+    email VARCHAR(100),
     nama_pelanggan VARCHAR(100),
     no_hp VARCHAR(15),
     pekerjaan VARCHAR(50),
@@ -50,4 +51,3 @@ CREATE TABLE detail_pembelian (
     FOREIGN KEY (id_pembelian) REFERENCES pembelian(id),
     FOREIGN KEY (id_kendaraan) REFERENCES kendaraan(id)
 );
-
