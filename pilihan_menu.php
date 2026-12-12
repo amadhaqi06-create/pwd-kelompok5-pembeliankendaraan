@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kedai kopi</title>
-    <link rel="stylesheet" href="hiasan.css" />
+    <link rel="stylesheet" href="hiasan/pilihan_menu.css" />
 </head>
 
 <body>
@@ -27,23 +27,12 @@
     <main>
         <section id="katalog-section">
             <div class="produk-grid">
-                <div class="produk-item">
+                <form action="daftar_pelanggan.php" method="get" class="produk-item" onclick="this.submit()" style="cursor: pointer;">
                     <h3>Data Pelanggan</h3>
                     <p class="kategori-tag">Ini adalah isi tabel anggota</p>
-                    <a href="data_pelanggan.php" class="btn-beli">Lihat</a>
-                </div>
-                <div class="produk-item" data-harga="3000">
-                    <h3>Amerikano</h3>
-                    <p class="kategori-tag">Ekpreso ringan dengan air panas</p>
-                    <p class="harga-text">Rp 300.000</p>
-                    <button class="btn-beli">Pesan</button>
-                </div>
-                <div class="produk-item" data-harga="25000">
-                    <h3>Capucino</h3>
-                    <p class="kategori-tag">Paduan ekpreso dengan susu yang lembut</p>
-                    <p class="harga-text">Rp 25.000</p>
-                    <button class="btn-beli">Pesan</button>
-                </div>              
+                    <button type="submit" class="btn-beli">Lihat</button>
+                </form>
+                        
             </div>
         </section>
     </main>
