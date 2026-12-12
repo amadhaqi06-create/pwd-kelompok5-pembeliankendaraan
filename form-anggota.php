@@ -8,7 +8,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pendaftaran Perpustakaan</title>
+    <title>Pembelian Kendaraan</title>
     <link rel="stylesheet" href="form.css?v=2">
     <style>
     .sukses {
@@ -23,7 +23,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
 
 <body>
     <header class="navbar">
-        <h1>Pendaftaran Perpustakaan</h1>
+        <h1>Pembelian Kendaraan</h1>
         <nav>
             <ul class="menu">
                 <li><a href="#tentang">Tentang</a></li>
@@ -39,12 +39,12 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         </div>
 
         <?php if ($status === "sukses") { ?>
-        <p class="sukses">Data anggota berhasil disimpan.</p>
+        <p class="sukses">Data pelanggan berhasil disimpan.</p>
         <?php } ?>
 
         <form method="POST" action="proses_anggota.php">
-            <label for="no">Nomor Anggota:</label>
-            <input type="text" id="no" name="no" maxlength="15">
+            <label for="nik">Nik :</label>
+            <input type="text" id="nik" name="nik" maxlength="15">
 
             <label for="nama">Nama Lengkap:</label>
             <input type="text" id="nama" name="nama" maxlength="100">
@@ -55,12 +55,12 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
             <label for="hp">Nomor HP:</label>
             <input type="text" id="hp" name="hp" maxlength="13">
 
-            <label for="ja">Jenis Anggota:</label>
-            <select id="ja" name="ja">
-                <option value="">-- Pilih Jenis Anggota --</option>
+            <label for="pekerjaan">Pekerjaan:</label>
+            <select id="pekerjaan" name="pekerjaan">
+                <option value="">-- Pilih Pekerjaan --</option>
                 <option value="Mahasiswa">Mahasiswa</option>
-                <option value="Dosen">Dosen</option>
-                <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+                <option value="Pegawai Negeri">Pegawai Negeri</option>
+                <option value="Bos">Bos</option>
             </select>
 
             <label for="alamat">Alamat:</label>
@@ -71,7 +71,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     </main>
 
     <footer class="footer">
-        <p id="info-pembuat">&copy; 2026 Praktikum PWD Pertemuan 10</p>
+        <p id="info-pembuat">&copy; 2026 Tugas Kelompok PWD</p>
     </footer>
 </body>
 
