@@ -42,7 +42,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         <p class="sukses">Data pelanggan berhasil disimpan.</p>
         <?php } ?>
 
-        <form method="POST" action="proses_anggota.php">
+        <form method="POST" action="proses_form.php">
             <label for="nik">Nik :</label>
             <input type="text" id="nik" name="nik" maxlength="15">
 

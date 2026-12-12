@@ -1,7 +1,7 @@
 <?php
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: form_anggota.php");
+    header("Location: form_pelanggan.php");
     exit;
 }
 
@@ -13,7 +13,7 @@ $hp     = isset($_POST['hp']) ? trim($_POST['hp']) : '';
 $pekerjaan     = isset($_POST['pekerjaan']) ? trim($_POST['pekerjaan']) : '';
 $klm    = isset($_POST['klm']) ? trim($_POST['klm']) : '';
 $alamat = isset($_POST['alamat']) ? trim($_POST['alamat']) : '';
-$daftar = array("Mahasiswa", "Dosen", "Tenaga Kependidikan");
+$daftar = array("Mahasiswa", "Pns", "Bos");
 
 // 2 Membuat validasi
 $errors = array(); 
@@ -71,7 +71,7 @@ $pesan_db = "";
 if (empty($errors)) {
     require_once "koneksi.php";
 
-    $sql = "INSERT INTO anggota (no_anggota, nama_lengkap, email, no_hp, jenis_anggota, alamat) "
+    $sql = "INSERT INTO pelanggan (nik, email, nama_pelanggan, no_hp, pekerjaan, alamat) "
          . "VALUES (?, ?, ?, ?, ?, ?)";
     $stmt = mysqli_prepare($koneksi, $sql);
 
@@ -152,7 +152,7 @@ if (empty($errors)) {
     <label>Alamat: <b><?= htmlspecialchars($alamat) ?></b></label><br>
 
     <br>
-    <a href="form_anggota.php">Kembali ke Form</a>
+    <a href="form_pelanggan.php">Kembali ke Form</a>
 </body>
 
 </html>
