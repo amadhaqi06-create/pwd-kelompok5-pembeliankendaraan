@@ -9,7 +9,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pembelian Kendaraan</title>
-    <link rel="stylesheet" href="form.css?v=2">
+    <link rel="stylesheet" href="hiasan.css">
     <style>
     .sukses {
         background: #e6f4ea;
@@ -71,7 +71,7 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
     </main>
 
     <footer class="footer">
-        <p id="info-pembuat">&copy; 2026 Tugas Kelompok PWD</p>
+        <p id="info-pembuat">&copy; 2026 Tugas Kelompok 5 PWD</p>
     </footer>
 </body>
 
