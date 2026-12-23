@@ -11,7 +11,6 @@ $nama   = isset($_POST['nama']) ? trim($_POST['nama']) : '';
 $email  = isset($_POST['email']) ? trim($_POST['email']) : ''; 
 $hp     = isset($_POST['hp']) ? trim($_POST['hp']) : '';
 $pekerjaan     = isset($_POST['pekerjaan']) ? trim($_POST['pekerjaan']) : '';
-$klm    = isset($_POST['klm']) ? trim($_POST['klm']) : '';
 $alamat = isset($_POST['alamat']) ? trim($_POST['alamat']) : '';
 $daftar = array("Mahasiswa", "Pns", "Bos");
 
