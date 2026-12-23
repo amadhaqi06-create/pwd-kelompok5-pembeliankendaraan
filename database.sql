@@ -2,12 +2,21 @@ CREATE DATABASE pembelian_kendaraan;
 
 USE pembelian_kendaraan;
 
+-- tabel untuk admin
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(30),
+    password VARCHAR(20),
+    nama VARCHAR(20),
+    role VARCHAR(100) --ini di isi untuk membatasi hak
+)
+
 -- Tabel User untuk Login
 CREATE TABLE user (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50),
     password VARCHAR(255),
-    nama_lengkap VARCHAR(100)
+    nama_lengkap VARCHAR(100),
 );
 
 -- Tabel Kendaraan
