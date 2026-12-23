@@ -2,10 +2,11 @@
 session_start();
 require_once '../koneksi.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: login.php");
     exit;
 }
+
 // ini bagian mendaftar(masuk ke table)
 if(isset($_POST['daftar'])){
     $username = trim($_POST['username'] ?? "");
@@ -21,9 +22,36 @@ if(isset($_POST['daftar'])){
     $cek = mysqli_prepare($koneksi,"SELECT id FROM users WHERE username = ? OR email = ?");
     mysqli_stmt_bind_param($cek,"ss",$username,$email);
     mysqli_stmt_execute($cek);
-    
+    mysqli_stmt_store_result($cek);
 
-    if(mysqli_stmt_num_rows)
+
+
+    if(mysqli_stmt_num_rows($cek) > 0){
+        mysqli_stmt_close($cek);
+        $_SESSION['auth_eror'] = "Username atau Email sudah digunakan";
+        header("Location: daftar.php");
+        exit;
+    }
+    mysqli_stmt_close($cek);
+    
+    // disini biar pelanggan auto jadi user bukan admin
+    $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+    $query = "INSERT INTO users (username, password, email) VALUES (?,?,?)";
+    $stmt = mysqli_prepare($koneksi, $query);
+    mysqli_stmt_bind_param($stmt ,"sss", $username, $hashed_password, $email);
+    
+    if(mysqli_stmt_execute($stmt)){
+        mysqli_stmt_close($stmt);
+        $_SESSION['auth_sukses'] = "anda berhasil mendaftar silahkan login";
+        header("Location: login.php");
+        exit;
+    }
+
+    mysqli_stmt_close($stmt);
+    $_SESSION['auth_eror'] = "Terjadi kesalahan saat mendaftar. Silakan coba lagi.";
+    exit;
 
 }
+
+// 
 ?>
