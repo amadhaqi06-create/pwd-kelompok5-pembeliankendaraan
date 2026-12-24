@@ -142,3 +142,9 @@ tr:nth-child(even) {
     text-align: center;
     text-decoration: none;
 }
+
+.btn-beli {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
