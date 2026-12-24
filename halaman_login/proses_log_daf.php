@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php';
+require_once 'koneksi.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: login.php");
@@ -52,6 +52,4 @@ if(isset($_POST['daftar'])){
     exit;
 
 }
-
-// 
 ?>

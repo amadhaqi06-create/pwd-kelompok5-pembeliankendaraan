@@ -136,3 +136,9 @@ tr:nth-child(even) {
   background-color: #1f3864;
   color: white;
 }
+
+.btn-beli {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
