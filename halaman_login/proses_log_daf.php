@@ -53,5 +53,35 @@ if(isset($_POST['daftar'])){
 
 }
 
-// 
+// untuk yang login dengan aplikasi
+if(isset($_POST["login"])){
+    $username=trim($_POST['username'] ?? "");
+    $password=$_POST['password'] ?? "";
+
+    $query = "SELECT id, username, password FROM users WHERE username = ?";
+    $stmt = mysqli_prepare($koneksi, $query);
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    $user = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+
+    if($user && password_verify($password,$user["password"])){
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['role'] = $user['role'] ?? 'user'; //agar di set langsung jadi user bukan admin
+
+        if($_SESSION['role'] === 'admin') {
+            header("Location: ../admin/"); //ini ke tempat yang boleh di akses admin
+        } else {
+            header("Location: ../index.php"); //di arahkan kemana
+        }
+        exit;
+    }
+    $_SESSION['auth_eror'] = "Username atau Password salah";
+    header("Location: login.php");
+    exit;
+}
 ?>
