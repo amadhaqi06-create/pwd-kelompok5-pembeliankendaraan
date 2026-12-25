@@ -19,6 +19,8 @@ $status = isset($_GET["status"]) ? $_GET["status"] : "";
         color: #1e4620;
     }
     </style>
+        <link rel="stylesheet" href="hiasan/banyak.css">
+
 </head>
 
 <body>
